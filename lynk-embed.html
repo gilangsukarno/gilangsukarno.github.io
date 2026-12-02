@@ -1,0 +1,133 @@
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+<style>
+.jev{--ink:#0d2420;--muted:#566c66;--line:#d2e1db;--mint:#3fdcb1;--mint-ink:#0b7a5e;--mint-soft:#d6f6ec;--yellow:#ffd94a;--cut:#e0484e;--cut-soft:#fbe3e3;
+background:#f2f7f4;color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.6;border-radius:20px;overflow:hidden;text-align:left;max-width:640px;margin:0 auto}
+.jev *{box-sizing:border-box}
+.jev h1,.jev h2,.jev h3{font-family:"Bricolage Grotesque","Plus Jakarta Sans",system-ui,sans-serif;line-height:1.1;margin:0;color:var(--ink);letter-spacing:-.01em}
+.jev p{margin:0}
+.jev .s{padding:32px 20px}
+.jev .s+.s{border-top:1px solid var(--line)}
+.jev .eb{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mint-ink);margin-bottom:10px}
+.jev h1{font-size:36px;font-weight:800}
+.jev h1 span{background:linear-gradient(transparent 58%,var(--mint) 58%,var(--mint) 92%,transparent 92%)}
+.jev h2{font-size:26px;font-weight:800}
+.jev .lede{color:var(--muted);margin-top:14px}
+.jev .price{margin-top:22px;font-family:"Bricolage Grotesque",sans-serif;font-size:36px;font-weight:800;line-height:1}
+.jev .price small{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-size:13px;font-weight:600;color:var(--muted);margin-top:6px}
+.jev .btn{display:block;text-align:center;margin-top:20px;background:var(--mint);color:var(--ink)!important;text-decoration:none!important;font-weight:800;font-size:17px;padding:16px;border-radius:999px;box-shadow:0 5px 0 -1px #2a9c7e}
+.jev .ph{width:210px;max-width:70%;aspect-ratio:9/16;margin:0 auto 24px;border-radius:28px;border:8px solid var(--ink);position:relative;overflow:hidden;background:#1b2d29}
+.jev .sc{position:absolute;inset:0;transform-origin:50% 38%;animation:jevp 6s infinite}
+.jev .sc svg{width:100%;height:100%;display:block}
+@keyframes jevp{0%,49.9%{transform:scale(1)}50%,100%{transform:scale(1.16)}}
+@media (prefers-reduced-motion:reduce){.jev .sc{animation:none}}
+.jev .pt{position:absolute;top:9%;left:8%;right:8%;text-align:center;background:var(--mint);color:var(--ink);font:800 14px/1.15 "Bricolage Grotesque",sans-serif;padding:7px;border-radius:7px}
+.jev .pc{position:absolute;bottom:14%;left:6%;right:6%;text-align:center;color:#fff;font-weight:800;font-size:15px;line-height:1.2;text-transform:uppercase;text-shadow:0 2px 0 #000,0 0 8px rgba(0,0,0,.6)}
+.jev .pc em{font-style:normal;color:var(--yellow)}
+.jev .tl{margin-top:22px;display:grid;gap:16px}
+.jev .tlab{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:6px}
+.jev .tlab b{color:var(--ink)}
+.jev .tr{display:flex;gap:3px;height:44px}
+.jev .k{background:var(--mint-soft);border:1.5px solid var(--mint);border-radius:6px;min-width:0}
+.jev .d{border:1.5px dashed var(--cut);background:repeating-linear-gradient(135deg,var(--cut-soft) 0 6px,transparent 6px 12px);border-radius:6px;color:var(--cut);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap;min-width:0}
+.jev .note{font-size:12px;color:var(--muted);margin-top:10px}
+.jev ul.f{list-style:none;margin:18px 0 0;padding:0}
+.jev ul.f li{padding:14px 0;border-top:1px solid var(--line)}
+.jev ul.f h3{font-size:17px;font-weight:800}
+.jev ul.f p{color:var(--muted);font-size:15px;margin-top:4px}
+.jev .y{background:var(--yellow);padding:0 4px;border-radius:3px;font-weight:700;color:var(--ink)}
+.jev ol.st{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px;counter-reset:jevs}
+.jev ol.st li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 18px 18px 64px;position:relative;counter-increment:jevs}
+.jev ol.st li:before{content:counter(jevs);position:absolute;left:16px;top:18px;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#f2f7f4;display:grid;place-items:center;font:800 16px/1 "Bricolage Grotesque",sans-serif}
+.jev ol.st h3{font-size:17px;font-weight:800}
+.jev ol.st p{color:var(--muted);font-size:15px;margin-top:4px}
+.jev .box{border-radius:14px;padding:18px;margin-top:14px}
+.jev .ok{background:var(--mint-soft)}
+.jev .no{border:1.5px dashed var(--line)}
+.jev .box h3{font-size:16px;font-weight:800;margin-bottom:8px}
+.jev .box ul{margin:0;padding-left:20px}
+.jev .no li{color:var(--muted)}
+.jev details{border-top:1px solid var(--line)}
+.jev details:last-of-type{border-bottom:1px solid var(--line)}
+.jev summary{cursor:pointer;padding:16px 0;font-weight:700;color:var(--ink)}
+.jev details p{color:var(--muted);padding-bottom:16px;font-size:15px}
+.jev .fin{background:var(--ink);color:#f2f7f4}
+.jev .fin h2{color:#f2f7f4}
+.jev .fin p{color:#b8cbc5;margin-top:8px}
+</style>
+
+<div class="jev">
+  <div class="s">
+    <div class="ph" role="img" aria-label="Ilustrasi hasil edit">
+      <div class="sc"><svg viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="jevbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c4a43"/><stop offset="1" stop-color="#15241f"/></linearGradient></defs><rect width="90" height="160" fill="url(#jevbg)"/><rect x="56" y="30" width="22" height="40" rx="2" fill="#35574f"/><rect x="10" y="44" width="16" height="22" rx="2" fill="#30504a"/><path d="M14 160 C14 122 28 108 45 108 C62 108 76 122 76 160 Z" fill="#c9e7dd"/><rect x="39" y="94" width="12" height="16" rx="5" fill="#e8c4a8"/><ellipse cx="45" cy="80" rx="15" ry="18" fill="#efcfb4"/><path d="M30 76 C29 60 40 56 46 57 C56 57 62 64 60 78 C58 70 52 66 45 67 C37 67 32 71 30 76 Z" fill="#2a1d17"/></svg></div>
+      <div class="pt">Kenapa videomu sepi penonton?</div>
+      <div class="pc">ternyata masalahnya di <em>3 detik</em> pertama</div>
+    </div>
+    <div class="eb">Untuk video ngomong ke kamera</div>
+    <h1>Kamu yang ngomong, <span>editnya</span> beres.</h1>
+    <p class="lede">Kirim video mentahmu, terima balik konten vertikal yang siap upload. Salah ngomong dan take ulang dipotong, jeda hening dihapus, suara dibersihkan, caption dipasang otomatis.</p>
+    <div class="price">Rp 10.000<small>per video · maks. 3 menit · revisi 1x</small></div>
+    <a class="btn" href="https://lynk.id/gilangsukarno/meq3pzkg0mn1/checkout">Pesan sekarang</a>
+  </div>
+
+  <div class="s">
+    <div class="eb">Yang dibuang dari videomu</div>
+    <h2>Bagian yang bikin penonton skip, dipotong.</h2>
+    <div class="tl">
+      <div><div class="tlab"><span>Video mentah</span><b>02:14</b></div>
+        <div class="tr"><div class="k" style="flex:14"></div><div class="d" style="flex:7">eee</div><div class="k" style="flex:20"></div><div class="d" style="flex:12">ulang</div><div class="k" style="flex:18"></div><div class="d" style="flex:10">hening</div><div class="k" style="flex:22"></div></div></div>
+      <div><div class="tlab"><span>Setelah diedit</span><b>01:31</b></div>
+        <div class="tr" style="width:66%"><div class="k" style="flex:14"></div><div class="k" style="flex:20"></div><div class="k" style="flex:18"></div><div class="k" style="flex:22"></div></div></div>
+    </div>
+    <p class="note">Durasi di atas hanya contoh.</p>
+  </div>
+
+  <div class="s">
+    <div class="eb">Yang kamu dapat</div>
+    <h2>Satu video, semua ini sudah termasuk.</h2>
+    <ul class="f">
+      <li><h3>Salah ngomong dipotong</h3><p>Kalimat yang diulang, kepeleset, atau "eee" dibuang. Yang tersisa cuma take terbaik.</p></li>
+      <li><h3>Jeda hening dihapus</h3><p>Diam di antara kalimat dihilangkan dan tempo disesuaikan otomatis biar nggak lambat.</p></li>
+      <li><h3>Zoom di tiap potongan</h3><p>Gambar bergantian normal dan zoom sekitar tiap 3 detik, biar mata penonton tetap nempel.</p></li>
+      <li><h3>Judul pemancing di awal</h3><p>Teks judul yang bikin penasaran tampil di 3 detik pertama.</p></li>
+      <li><h3>Caption otomatis</h3><p>Teks di bagian bawah, dengan satu <span class="y">kata kunci</span> kuning per layar.</p></li>
+      <li><h3>Suara lebih jernih</h3><p>Dengung dan noise ruangan dibersihkan, volume dibikin pas dan kencang di HP.</p></li>
+      <li><h3>Wajah lebih cerah</h3><p>Wajah dicerahkan, dan video dibalik kalau hasil kamera depan kebalik.</p></li>
+      <li><h3>Siap upload</h3><p>Ukuran 1080×1920 (9:16), cocok buat TikTok, Reels, dan Shorts. Lengkap dengan cover di frame pertama.</p></li>
+    </ul>
+  </div>
+
+  <div class="s">
+    <div class="eb">Cara pesan</div>
+    <h2>Tiga langkah, tanpa chat bolak-balik.</h2>
+    <ol class="st">
+      <li><h3>Bayar di lynk.id</h3><p>Klik tombol pesan, lalu bayar Rp 10.000.</p></li>
+      <li><h3>Upload videomu</h3><p>Setelah bayar, kamu dapat link formulir. Isi email dan upload satu video mentahmu di sana.</p></li>
+      <li><h3>Terima hasilnya</h3><p>Video langsung diproses. Link hasilnya dikirim ke email kamu. Buka pakai akun Google yang sama dengan yang dipakai di formulir.</p></li>
+    </ol>
+  </div>
+
+  <div class="s">
+    <div class="eb">Sebelum pesan</div>
+    <h2>Cocok nggak buat videomu?</h2>
+    <div class="box ok"><h3>Cocok untuk</h3><ul><li>Video kamu ngomong langsung ke kamera</li><li>Konten edukasi, review, jualan, cerita, tips</li><li>Durasi video mentah maksimal 3 menit</li><li>Direkam dari HP, posisi berdiri (vertikal)</li></ul></div>
+    <div class="box no"><h3>Kurang cocok untuk</h3><ul><li>Video tanpa orang bicara</li><li>Vlog jalan-jalan dengan banyak scene</li><li>Video dance atau musik</li><li>Video lebih dari 3 menit</li></ul></div>
+  </div>
+
+  <div class="s">
+    <div class="eb">Pertanyaan</div>
+    <h2>Yang sering ditanya</h2>
+    <div style="margin-top:14px">
+      <details><summary>Berapa lama sampai videonya jadi?</summary><p>Prosesnya otomatis, jadi biasanya cepat setelah kamu upload. Kalau ada yang perlu dicek manual, bisa sedikit lebih lama. Hasilnya selalu dikirim ke email kamu.</p></details>
+      <details><summary>Satu kali bayar bisa buat berapa video?</summary><p>Satu pembayaran untuk satu video. Kalau mau edit beberapa video, pesan lagi untuk tiap video.</p></details>
+      <details><summary>Gimana cara minta revisi?</summary><p>Cukup balas email yang berisi link hasil edit, tulis bagian yang mau diubah. Revisi bisa 1 kali.</p></details>
+      <details><summary>Ada musik latarnya?</summary><p>Nggak. Video dikirim tanpa musik supaya aman dari klaim hak cipta. Kamu bisa tambahkan lagu langsung di TikTok atau Instagram waktu upload.</p></details>
+      <details><summary>Kenapa harus buka pakai akun Google yang sama?</summary><p>Hasil edit dibagikan khusus ke email yang kamu isi di formulir, supaya cuma kamu yang bisa buka.</p></details>
+    </div>
+  </div>
+
+  <div class="s fin">
+    <h2>Rekam sekarang, upload, beres.</h2>
+    <p>Rp 10.000 per video. Sekali bayar, tanpa langganan.</p>
+    <a class="btn" href="https://lynk.id/gilangsukarno/meq3pzkg0mn1/checkout">Pesan sekarang</a>
+  </div>
+</div>
