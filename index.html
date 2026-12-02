@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jasa Edit Video</title>
+<meta name="description" content="Video ngomong ke kamera diedit jadi konten vertikal siap upload. Rp 10.000 per video.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: one long column. Hero splits text | phone preview, stacks on phones. A timeline strip shows what gets cut. */
+:root {
+  --paper: #f2f7f4;
+  --card: #ffffff;
+  --ink: #0d2420;
+  --muted: #566c66;
+  --line: #d2e1db;
+  --mint: #3fdcb1;
+  --mint-ink: #0b7a5e;
+  --mint-soft: #d6f6ec;
+  --yellow: #ffd94a;
+  --cut: #e0484e;
+  --cut-soft: #fbe3e3;
+  --on-mint: #0d2420;
+  --display: "Bricolage Grotesque", "Plus Jakarta Sans", system-ui, sans-serif;
+  --body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0a1613; --card: #11211d; --ink: #e4f1ec; --muted: #8fa7a0; --line: #1f3631;
+    --mint: #49e2b8; --mint-ink: #6eeac7; --mint-soft: #123a30; --yellow: #ffd94a;
+    --cut: #f0666b; --cut-soft: #3a1c1e; --on-mint: #0a1613; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0a1613; --card: #11211d; --ink: #e4f1ec; --muted: #8fa7a0; --line: #1f3631;
+  --mint: #49e2b8; --mint-ink: #6eeac7; --mint-soft: #123a30; --yellow: #ffd94a;
+  --cut: #f0666b; --cut-soft: #3a1c1e; --on-mint: #0a1613; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+body { margin: 0; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+body {
+  background: var(--paper); color: var(--ink);
+  font-family: var(--body); font-size: 1rem; line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap {
+  max-width: 1080px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+h1, h2, h3 { font-family: var(--display); line-height: 1.08; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); font-weight: 800; }
+p { margin: 0; }
+.eyebrow {
+  font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mint-ink);
+}
+section { padding-block: clamp(56px, 9vw, 96px); }
+section + section { border-top: 1px solid var(--line); }
+
+/* buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5em;
+  font: 700 1rem/1 var(--body); text-decoration: none; border-radius: 999px;
+  padding: 1rem 1.6rem; transition: transform .15s ease, background .15s ease;
+}
+.btn-buy { background: var(--mint); color: var(--on-mint); box-shadow: 0 6px 0 -1px color-mix(in srgb, var(--mint) 45%, var(--ink)); }
+.btn-buy:hover { transform: translateY(-2px); }
+.btn-buy:active { transform: translateY(2px); box-shadow: none; }
+.btn-ghost { color: var(--ink); border: 1.5px solid var(--line); }
+.btn-ghost:hover { border-color: var(--ink); }
+.btn:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+
+/* header */
+.top { padding-block: 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { font-family: var(--display); font-weight: 800; font-size: 1.15rem; display: flex; align-items: center; gap: 10px; }
+.rec { width: 12px; height: 12px; border-radius: 50%; background: var(--cut); box-shadow: 0 0 0 4px var(--cut-soft); }
+.top a { color: var(--ink); font-weight: 700; text-decoration: none; font-size: 0.95rem; }
+.top a:hover { color: var(--mint-ink); }
+
+/* hero */
+.hero { padding-block: clamp(24px, 5vw, 56px) clamp(56px, 8vw, 88px); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 72px); align-items: center; }
+.hero h1 { font-size: clamp(2.6rem, 7vw, 4.6rem); font-weight: 800; margin-top: 14px; }
+.hero h1 .hl { background: linear-gradient(transparent 58%, var(--mint) 58%, var(--mint) 92%, transparent 92%); padding-inline: 0.06em; }
+.lede { font-size: 1.12rem; color: var(--muted); max-width: 34em; margin-top: 20px; }
+.price-row { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px; margin-top: 32px; }
+.price { display: flex; flex-direction: column; }
+.price b { font-family: var(--display); font-size: 2.4rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.price small { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); margin-top: 6px; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+
+/* phone preview */
+.phone-col { display: flex; justify-content: center; }
+.phone {
+  width: min(290px, 78vw); max-width: 100%; aspect-ratio: 9 / 16; border-radius: 34px; position: relative; overflow: hidden;
+  background: #1b2d29; border: 9px solid var(--ink); box-shadow: 0 30px 60px -30px rgba(13,36,32,.55);
+}
+.scene { position: absolute; inset: 0; transform-origin: 50% 38%; animation: punch 6s infinite; }
+.scene svg { width: 100%; height: 100%; display: block; }
+@keyframes punch { 0%, 49.9% { transform: scale(1); } 50%, 100% { transform: scale(1.16); } }
+.p-title {
+  position: absolute; top: 9%; left: 9%; right: 9%; text-align: center;
+  background: #3fdcb1; color: #0d2420; font: 800 1.02rem/1.15 var(--display); padding: 9px 10px; border-radius: 8px;
+}
+.p-cap {
+  position: absolute; bottom: 15%; left: 6%; right: 6%; text-align: center; color: #fff;
+  font: 800 1.15rem/1.2 var(--body); text-shadow: 0 2px 0 #000, 0 0 8px rgba(0,0,0,.6); text-transform: uppercase;
+}
+.p-cap em { font-style: normal; color: #ffd94a; }
+.p-tc {
+  position: absolute; top: 3%; right: 6%; font: 500 0.62rem/1 var(--mono); color: rgba(255,255,255,.75);
+  display: flex; align-items: center; gap: 5px;
+}
+.p-tc::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #e0484e; }
+.p-note { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); text-align: center; margin-top: 12px; }
+.phone-wrap { display: flex; flex-direction: column; align-items: center; }
+
+/* timeline */
+.tl-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 32px; }
+.tl-head p { color: var(--muted); max-width: 30em; }
+.tl { margin-top: 40px; display: grid; gap: 22px; }
+.track-label { display: flex; justify-content: space-between; gap: 12px; font-family: var(--mono); font-size: 0.78rem; color: var(--muted); margin-bottom: 8px; }
+.track-label b { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
+.track { display: flex; gap: 3px; height: 58px; }
+.seg { border-radius: 6px; min-width: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
+.seg.keep { background: var(--mint-soft); border: 1.5px solid var(--mint); }
+.seg.keep::before {
+  content: ""; position: absolute; inset: 14px 8px;
+  background: repeating-linear-gradient(90deg, var(--mint-ink) 0 2px, transparent 2px 5px);
+  -webkit-mask: linear-gradient(transparent 0 20%, #000 20% 80%, transparent 80%), radial-gradient(ellipse at center, #000 30%, transparent 75%);
+  mask: radial-gradient(ellipse 60% 100% at center, #000 40%, transparent 100%); opacity: .55;
+}
+.seg.drop {
+  background: repeating-linear-gradient(135deg, var(--cut-soft) 0 6px, transparent 6px 12px); border: 1.5px dashed var(--cut);
+  color: var(--cut); font: 500 0.7rem/1 var(--mono); text-transform: lowercase;
+}
+.seg.drop span { padding: 0 4px; white-space: nowrap; }
+.arrow { font-family: var(--mono); font-size: 0.8rem; color: var(--mint-ink); padding-left: 2px; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; font-size: 0.85rem; color: var(--muted); }
+.legend i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: -2px; margin-right: 7px; }
+.legend .k { background: var(--mint-soft); border: 1.5px solid var(--mint); }
+.legend .d { border: 1.5px dashed var(--cut); background: var(--cut-soft); }
+
+/* features */
+.feat-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: clamp(28px, 6vw, 72px); }
+.feat-intro p { color: var(--muted); margin-top: 16px; }
+.feats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
+.feats li { padding-block: 18px; border-top: 1px solid var(--line); min-width: 0; }
+.feats h3 { font-size: 1.12rem; font-weight: 600; display: flex; align-items: baseline; gap: 10px; }
+.feats h3::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 2px; background: var(--mint); transform: translateY(-1px); }
+.feats p { color: var(--muted); font-size: 0.95rem; margin-top: 6px; padding-left: 19px; }
+.feats .y { background: var(--yellow); color: #0d2420; padding: 0 4px; border-radius: 3px; font-weight: 700; }
+
+/* steps */
+.steps { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; counter-reset: s; }
+.steps li { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; counter-increment: s; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.steps li::before {
+  content: counter(s); font: 800 1.1rem/1 var(--display); width: 38px; height: 38px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--ink); color: var(--paper); margin-bottom: 6px;
+}
+.steps h3 { font-size: 1.2rem; font-weight: 600; }
+.steps p { color: var(--muted); font-size: 0.95rem; }
+
+/* terms */
+.terms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 36px; }
+.term-box { border-radius: 16px; padding: 24px; min-width: 0; }
+.term-box.ok { background: var(--mint-soft); }
+.term-box.no { border: 1.5px dashed var(--line); }
+.term-box h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 12px; }
+.term-box ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; }
+.term-box.no li { color: var(--muted); }
+
+/* faq */
+.faq { margin-top: 32px; max-width: 760px; }
+.faq details { border-top: 1px solid var(--line); }
+.faq details:last-child { border-bottom: 1px solid var(--line); }
+.faq summary {
+  cursor: pointer; list-style: none; padding: 20px 40px 20px 0; position: relative; font-weight: 700; font-size: 1.05rem;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font: 500 1.4rem/1 var(--mono); color: var(--mint-ink); }
+.faq details[open] summary::after { content: "–"; }
+.faq summary:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; border-radius: 4px; }
+.faq details p { padding-bottom: 20px; color: var(--muted); max-width: 60ch; }
+
+/* final cta */
+.final { background: var(--ink); color: var(--paper); border-top: none !important; }
+.final .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; }
+.final h2 { color: var(--paper); max-width: 16em; }
+.final p { color: color-mix(in srgb, var(--paper) 70%, var(--ink)); margin-top: 10px; }
+footer { padding-block: 28px 40px; font-size: 0.85rem; color: var(--muted); }
+
+/* mobile sticky buy bar */
+.buybar { display: none; }
+
+@media (max-width: 820px) {
+  .hero-grid, .feat-grid { grid-template-columns: minmax(0, 1fr); }
+  .phone-col { order: -1; }
+  .phone { width: min(230px, 62vw); }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .terms { grid-template-columns: minmax(0, 1fr); }
+  .top a.top-cta { display: none; }
+  .buybar {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+    background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-top: 1px solid var(--line);
+    padding-top: 12px; padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .buybar b { font-family: var(--display); font-size: 1.3rem; display: block; line-height: 1.1; }
+  .buybar small { font-family: var(--mono); font-size: 0.7rem; color: var(--muted); }
+  .buybar .btn { padding: 0.85rem 1.3rem; }
+  footer { padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (max-width: 520px) {
+  .feats { grid-template-columns: minmax(0, 1fr); }
+  .track { height: 50px; }
+  .seg.drop span { font-size: 0.6rem; padding: 0 1px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene { animation: none; }
+  .btn { transition: none; }
+}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <div class="brand"><span class="rec" aria-hidden="true"></span>Jasa Edit Video</div>
+  <a class="top-cta" href="#cara-pesan">Cara pesan</a>
+</header>
+
+<main>
+  <section class="hero" style="border-top:none">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Untuk video ngomong ke kamera</div>
+        <h1>Kamu yang ngomong, <span class="hl">editnya</span> beres.</h1>
+        <p class="lede">Kirim video mentahmu, terima balik konten vertikal yang siap upload. Salah ngomong dan take ulang dipotong, jeda hening dihapus, suara dibersihkan, caption dipasang otomatis.</p>
+        <div class="price-row">
+          <div class="price"><b>Rp 10.000</b><small>per video · maks. 3 menit · revisi 1x</small></div>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-buy" data-buy href="https://lynk.id/gilangsukarno/meq3pzkg0mn1/checkout" target="_blank" rel="noopener">Pesan sekarang</a>
+          <a class="btn btn-ghost" href="#cara-pesan">Lihat cara pesan</a>
+        </div>
+      </div>
+
+      <div class="phone-col">
+        <div class="phone-wrap">
+          <div class="phone" role="img" aria-label="Ilustrasi hasil edit: judul di atas, caption dengan satu kata kuning di bawah, zoom berganti tiap potongan">
+            <div class="scene">
+              <svg viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#2c4a43"/><stop offset="1" stop-color="#15241f"/>
+                  </linearGradient>
+                </defs>
+                <rect width="90" height="160" fill="url(#bg)"/>
+                <rect x="56" y="30" width="22" height="40" rx="2" fill="#35574f"/>
+                <rect x="10" y="44" width="16" height="22" rx="2" fill="#30504a"/>
+                <path d="M14 160 C14 122 28 108 45 108 C62 108 76 122 76 160 Z" fill="#c9e7dd"/>
+                <rect x="39" y="94" width="12" height="16" rx="5" fill="#e8c4a8"/>
+                <ellipse cx="45" cy="80" rx="15" ry="18" fill="#efcfb4"/>
+                <path d="M30 76 C29 60 40 56 46 57 C56 57 62 64 60 78 C58 70 52 66 45 67 C37 67 32 71 30 76 Z" fill="#2a1d17"/>
+              </svg>
+            </div>
+            <div class="p-tc">00:03</div>
+            <div class="p-title">Kenapa videomu sepi penonton?</div>
+            <div class="p-cap">ternyata masalahnya di <em>3 detik</em> pertama</div>
+          </div>
+          <p class="p-note">ilustrasi tampilan hasil</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-cut">
+    <div class="wrap">
+      <div class="tl-head">
+        <div>
+          <div class="eyebrow">Yang dibuang dari videomu</div>
+          <h2 id="h-cut" style="margin-top:12px">Bagian yang bikin penonton skip, dipotong.</h2>
+        </div>
+        <p>Penonton geser layar dalam hitungan detik. Jadi semua bagian yang nggak perlu dibuang, dan sisanya disambung rapi.</p>
+      </div>
+
+      <div class="tl" aria-label="Contoh: video mentah 2 menit 14 detik jadi 1 menit 31 detik setelah dipotong">
+        <div>
+          <div class="track-label"><span>Video mentah</span><b>02:14</b></div>
+          <div class="track">
+            <div class="seg keep" style="flex:14"></div>
+            <div class="seg drop" style="flex:5"><span>eee…</span></div>
+            <div class="seg keep" style="flex:20"></div>
+            <div class="seg drop" style="flex:12"><span>take ulang</span></div>
+            <div class="seg keep" style="flex:18"></div>
+            <div class="seg drop" style="flex:9"><span>hening</span></div>
+            <div class="seg keep" style="flex:22"></div>
+            <div class="seg drop" style="flex:7"><span>salah</span></div>
+            <div class="seg keep" style="flex:17"></div>
+          </div>
+        </div>
+        <div>
+          <div class="track-label"><span>Setelah diedit <span class="arrow">→ lebih padat</span></span><b>01:31</b></div>
+          <div class="track" style="width:68%">
+            <div class="seg keep" style="flex:14"></div>
+            <div class="seg keep" style="flex:20"></div>
+            <div class="seg keep" style="flex:18"></div>
+            <div class="seg keep" style="flex:22"></div>
+            <div class="seg keep" style="flex:17"></div>
+          </div>
+        </div>
+      </div>
+      <div class="legend"><span><i class="k"></i>Dipakai</span><span><i class="d"></i>Dipotong</span><span>Durasi di atas hanya contoh</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-feat">
+    <div class="wrap feat-grid">
+      <div class="feat-intro">
+        <div class="eyebrow">Yang kamu dapat</div>
+        <h2 id="h-feat" style="margin-top:12px">Satu video, semua ini sudah termasuk.</h2>
+        <p>Nggak ada biaya tambahan. Harga Rp 10.000 sudah termasuk semuanya.</p>
+      </div>
+      <ul class="feats">
+        <li><h3>Salah ngomong dipotong</h3><p>Kalimat yang diulang, kepeleset, atau "eee" dibuang. Yang tersisa cuma take terbaik.</p></li>
+        <li><h3>Jeda hening dihapus</h3><p>Diam di antara kalimat dihilangkan dan tempo disesuaikan otomatis biar nggak lambat.</p></li>
+        <li><h3>Zoom di tiap potongan</h3><p>Gambar bergantian normal dan zoom sekitar tiap 3 detik, biar mata penonton tetap nempel.</p></li>
+        <li><h3>Judul pemancing di awal</h3><p>Teks judul yang bikin penasaran tampil di 3 detik pertama.</p></li>
+        <li><h3>Caption otomatis</h3><p>Teks di bagian bawah, dengan satu <span class="y">kata kunci</span> kuning per layar.</p></li>
+        <li><h3>Suara lebih jernih</h3><p>Dengung dan noise ruangan dibersihkan, volume dibikin pas dan kencang di HP.</p></li>
+        <li><h3>Wajah lebih cerah</h3><p>Wajah dicerahkan, dan video dibalik kalau hasil kamera depan kebalik.</p></li>
+        <li><h3>Siap upload</h3><p>Ukuran 1080×1920 (9:16), cocok buat TikTok, Reels, dan Shorts. Lengkap dengan cover di frame pertama.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="cara-pesan" aria-labelledby="h-steps">
+    <div class="wrap">
+      <div class="eyebrow">Cara pesan</div>
+      <h2 id="h-steps" style="margin-top:12px">Tiga langkah, tanpa chat bolak-balik.</h2>
+      <ol class="steps">
+        <li><h3>Bayar di lynk.id</h3><p>Klik tombol pesan, lalu bayar Rp 10.000 lewat lynk.id.</p></li>
+        <li><h3>Upload videomu</h3><p>Setelah bayar, kamu dapat link formulir. Isi email dan upload satu video mentahmu di sana.</p></li>
+        <li><h3>Terima hasilnya</h3><p>Video langsung diproses. Link hasilnya dikirim ke email kamu. Buka pakai akun Google yang sama dengan yang dipakai di formulir.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-terms">
+    <div class="wrap">
+      <div class="eyebrow">Sebelum pesan</div>
+      <h2 id="h-terms" style="margin-top:12px">Cocok nggak buat videomu?</h2>
+      <div class="terms">
+        <div class="term-box ok">
+          <h3>Cocok untuk</h3>
+          <ul>
+            <li>Video kamu ngomong langsung ke kamera</li>
+            <li>Konten edukasi, review, jualan, cerita, tips</li>
+            <li>Durasi video mentah maksimal 3 menit</li>
+            <li>Direkam dari HP, posisi berdiri (vertikal)</li>
+          </ul>
+        </div>
+        <div class="term-box no">
+          <h3>Kurang cocok untuk</h3>
+          <ul>
+            <li>Video tanpa orang bicara</li>
+            <li>Vlog jalan-jalan dengan banyak scene</li>
+            <li>Video dance atau musik</li>
+            <li>Video lebih dari 3 menit</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-faq">
+    <div class="wrap">
+      <div class="eyebrow">Pertanyaan</div>
+      <h2 id="h-faq" style="margin-top:12px">Yang sering ditanya</h2>
+      <div class="faq">
+        <details>
+          <summary>Berapa lama sampai videonya jadi?</summary>
+          <p>Prosesnya otomatis, jadi biasanya cepat setelah kamu upload. Kalau ada yang perlu dicek manual, bisa sedikit lebih lama. Hasilnya selalu dikirim ke email kamu.</p>
+        </details>
+        <details>
+          <summary>Satu kali bayar bisa buat berapa video?</summary>
+          <p>Satu pembayaran untuk satu video. Kalau mau edit beberapa video, pesan lagi untuk tiap video.</p>
+        </details>
+        <details>
+          <summary>Gimana cara minta revisi?</summary>
+          <p>Cukup balas email yang berisi link hasil edit, tulis bagian yang mau diubah. Revisi bisa 1 kali.</p>
+        </details>
+        <details>
+          <summary>Ada musik latarnya?</summary>
+          <p>Nggak. Video dikirim tanpa musik supaya aman dari klaim hak cipta. Kamu bisa tambahkan lagu langsung di TikTok atau Instagram waktu upload.</p>
+        </details>
+        <details>
+          <summary>Kenapa harus buka pakai akun Google yang sama?</summary>
+          <p>Hasil edit dibagikan khusus ke email yang kamu isi di formulir, supaya cuma kamu yang bisa buka.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final" aria-labelledby="h-final">
+    <div class="wrap">
+      <div>
+        <h2 id="h-final">Rekam sekarang, upload, beres.</h2>
+        <p>Rp 10.000 per video. Sekali bayar, tanpa langganan.</p>
+      </div>
+      <a class="btn btn-buy" data-buy href="https://lynk.id/gilangsukarno/meq3pzkg0mn1/checkout" target="_blank" rel="noopener">Pesan sekarang</a>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">Pembayaran diproses oleh lynk.id.</footer>
+
+<div class="buybar">
+  <div><b>Rp 10.000</b><small>per video · revisi 1x</small></div>
+  <a class="btn btn-buy" data-buy href="https://lynk.id/gilangsukarno/meq3pzkg0mn1/checkout" target="_blank" rel="noopener">Pesan sekarang</a>
+</div>
+</body>
+</html>
